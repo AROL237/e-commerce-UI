@@ -1,20 +1,56 @@
+"use client";
 import Image from "next/image";
 import LoginPage from "./auth/page";
-import NavigationBar from "./components/home/navigation";
+import NavigationBar from "../components/home/navigation";
+import ProductSection from "@/components/home/productSection/Product.section";
+import { useEffect, useState } from "react";
+import { unauthorized, useRouter } from "next/navigation";
+import { API } from "@/store/API";
+import { HttpStatusCode } from "axios";
+import { User } from "@/types/MyType.type";
 
 export default function Home() {
+  let user: any = null;
+  const router = useRouter();
+
+  user = JSON.parse(localStorage.getItem("app-user") || "{}");
+  if (user == null) {
+    router.push("/auth");
+  }
+  // try {
+  //   if (user === null) throw new Error();
+  // } catch (error) {
+  //   console.log(error);
+  //   router.push("/auth");
+  // }
+
+  useEffect(() => {
+    let isMounted = false;
+
+    // verify user is authenticated
+    // if (isMounted && user == null) {
+    //   router.push("/auth");
+    // }
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
-    <div className=" items-center justify-items-center   border border-slate-500 border- font-[family-name:var(--font-geist-sans)]">
-      <div className="w-full max-w-6xl  items-center justify-center justify-items-center ">
+    <div className="w-full max-w-7xl flex flex-col justify-self-center  self-center  items-center justify-items-center font-[family-name:var(--font-geist-sans)]">
+      <div className="w-full ">
         <NavigationBar />
       </div>
-      <main className=" flex w-full ">
-        <div className=" w-full "></div>
+      <main className="  w-full ">
+        <div id="product-section" className=" w-full ">
+          <ProductSection user={user} />
+        </div>
       </main>
-      <footer className=" self-center w-full absolute bottom-0  items-center  justify-center">
-        <div className="sm:p-1 flex  text-neutral-600 w-full justify-center text-sm italic">
+      <footer className=" self-center h-[280px]  w-full bg-blue-950 justify-items-center mx-auto  mt-3 justify-center">
+        <div className="sm:p-1 items-center self-center text-neutral-600 w-full justify-center text-sm italic">
           Developed by :
-          <span className="font-semibold text-neutral-700  ">
+          <span className="font-semibold flex-nowrap text-neutral-700  ">
             {` ` + process.env.NEXT_PUBLIC_OWNER}
           </span>
         </div>
