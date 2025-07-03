@@ -50,7 +50,7 @@ export function PaginationHome({
       });
     }
   };
-  const getPage = (page: number) => {};
+ 
 
   return (
     <Pagination>
@@ -69,7 +69,7 @@ export function PaginationHome({
           Array.from({ length: numberOfPages }, (_, i) => i + 1).map(
             (_, index) => {
               const currentPage = index + 1;
-              // if (index==5)
+              
 
               return (
                 <PaginationItem key={index}>

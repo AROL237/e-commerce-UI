@@ -19,12 +19,14 @@ import { useRouter } from "next/navigation";
 import { API } from "@/store/API";
 import { HttpStatusCode } from "axios";
 import { User } from "@/types/MyType.type";
+import { useGlobalStore } from "@/store/Global.store";
 
 export default function LoginPage() {
   const [crudentials, setCrudentials] = useState({
     email: "",
     password: "",
   });
+  const setUser = useGlobalStore((state) => state.setUser);
   const [loading, setLoading] = useState(false);
   const [err, setError] = useState({
     status: false,
@@ -52,10 +54,9 @@ export default function LoginPage() {
     const user: User | null = await login(crudentials);
 
     if (user !== null) {
-      setLoading(false);
-      localStorage.setItem("app-user", JSON.stringify(user));
-
+      setUser(user);
       router.push("/");
+      setLoading(false);
       return;
     } else {
       setError({

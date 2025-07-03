@@ -1,18 +1,26 @@
-export type ProductEntity = {
+export interface ProductEntity {
   name: string;
   description: string;
   price: number;
   in_stock: number;
   imageUrl: string;
   id?: string;
-};
+  quantity: number;
+}
 
 export type OrderEntity = {
   userId: number;
   id: number;
   total: number;
-  status: boolean;
-  orderedItems: Array<OrderItems>;
+  status: OrderStatus;
+  payPrice: number;
+  orderItems: Array<OrderItems>;
+};
+
+export type OrderStatus = {
+  IN_PROGRESS: "IN PROGRESS";
+  DELIVERED: "DELIVERED";
+  CANCELLED: "CANCELLED";
 };
 
 export type OrderItems = {
@@ -32,9 +40,7 @@ export type User = {
   refresh_token: string;
 };
 
-export type Products = {
-  list: Array<ProductEntity>;
-
+export type Filter = {
   page: number;
   limit: number;
   orderBy: any;
@@ -44,6 +50,14 @@ export type Products = {
   next: number;
   size: number;
   sort: any;
+};
+
+export type Products = Filter & {
+  list: Array<ProductEntity>;
+};
+
+export type Orders = Filter & {
+  list: Array<OrderEntity>;
 };
 
 export interface AppStore {

@@ -18,13 +18,17 @@ import { Image as ImageIcon } from "lucide-react";
 import Image from "next/image";
 import { AxiosError, HttpStatusCode } from "axios";
 import { useGlobalStore } from "@/store/Global.store";
+import { formatedPrice } from "@/types/utitlity,function";
 type UserProps = {
   user: Partial<User | null>;
 };
 
-export default function ProductSection({ user }: UserProps) {
-  const [products, setProductList] = useState<Partial<Products>>({});
+export default function ProductSection() {
+  // const [products, setProductList] = useState<Partial<Products>>({});
   const addItem = useGlobalStore((state) => state.addItem);
+  const products = useGlobalStore((state) => state.products);
+  const setProducts = useGlobalStore((state) => state.setProducts);
+  const user = useGlobalStore((state) => state.user);
   const [err, setErrorMessage] = useState<{ message: string; status: boolean }>(
     {
       message: "",
@@ -46,14 +50,16 @@ export default function ProductSection({ user }: UserProps) {
         headers: { Authorization: `Bearer ${user?.access_token}` },
       });
       if (status == HttpStatusCode.Ok) {
-        setProductList({ ...data, list: data.data });
+        setProducts({ ...data, list: data.data });
+
         return;
       }
     } catch (error: AxiosError | any) {
       const { status, response, message }: AxiosError = error;
       if (status === HttpStatusCode.Unauthorized || HttpStatusCode.Forbidden) {
-        localStorage.removeItem("app-user");
-        router.push("/auth");
+        setProducts(null);
+        // localStorage.removeItem("app-user");
+        // router.push("/auth");
         return;
       }
       if (status === HttpStatusCode.BadRequest) {
@@ -66,13 +72,6 @@ export default function ProductSection({ user }: UserProps) {
   };
 
   // format price in a readable format
-  const formatedPrice = (amount: number) => {
-    const price = new Intl.NumberFormat("fr-CM", {
-      currency: "XAF",
-      style: "currency",
-    }).format(amount);
-    return price;
-  };
 
   //add product to card
   const addToCard = (
@@ -80,7 +79,8 @@ export default function ProductSection({ user }: UserProps) {
     product: any
   ) => {
     event.preventDefault();
-    addItem(product);
+    const item = { ...product, quantity: 1 };
+    addItem(item);
   };
 
   useEffect(() => {
@@ -88,36 +88,37 @@ export default function ProductSection({ user }: UserProps) {
   }, [pageRequest.page]);
 
   return (
-    <div className=" py-20 w-full flex flex-col  shadow-sm gap-6 justify-items-centers self-center justify-center ">
+    <div className=" py-10 w-full flex flex-col  shadow-sm gap-6 justify-items-centers self-center justify-center ">
       <div>
         <center>
-          <h1 className="text-4xl font-semibold mx-auto  capitalize ">
+          <h1 className="  text-2xl sm:text-3xl font-semibold mx-auto pb-5  capitalize ">
             products
           </h1>
         </center>
       </div>
-      <div className="flex-row flex flex-wrap gap-2 px-2 py-10 ">
-        {!products.list ? (
-          <div className="min-h-2xl min-w-full justify-cencter items-center self-center">
-            no-content
+      <div className="flex-row flex flex-wrap gap-2 px-2 min-h-[150px]   justify-center  ">
+        {products !== null && !products.list ? (
+          <div className="min-h-2xl flex content-center  self-center">
+            <h2 className="text-mds text-muted-foreground "> no-content</h2>
           </div>
         ) : (
+          products !== null &&
           products.list.map((product, index) => {
             return (
               <Card
                 key={index}
-                className=" max-w-[310px] min-h-[500px]  w-full gap-2 "
+                className=" max-w-[370px] sm:max-w-[310px] min-h-[500px]  w-full gap-2 "
               >
                 <CardHeader className="">
                   <div className="w-full h-full">
                     {product.imageUrl ? (
                       <Image
-                        width={310}
-                        height={310}
+                        width={390}
+                        height={390}
                         priority
                         src={product.imageUrl}
                         alt="fallback image."
-                        className="size-[300] bg-cover rounded-sm"
+                        className="size-[370px] sm:size-[310px] bg-cover rounded-sm"
                       />
                     ) : (
                       <ImageIcon className=" w-full h-full font-light" />
@@ -153,7 +154,7 @@ export default function ProductSection({ user }: UserProps) {
           })
         )}
       </div>
-      <div className="" id="pagination">
+      <div className=" flex pt-10" id="pagination">
         <PaginationHome {...products} setPageRequest={setPageRequest} />
       </div>
     </div>

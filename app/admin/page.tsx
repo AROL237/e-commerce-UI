@@ -1,9 +1,5 @@
-import React from 'react'
+import React from "react";
 
 export default function AdminPage() {
-  return (
-    <div>
-        
-    </div>
-  )
+  return <div>welcome to admin dashboard</div>;
 }

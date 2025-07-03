@@ -15,5 +15,4 @@ export async function login(guest: {
   } catch (error) {
     return null;
   }
-  return null;
 }

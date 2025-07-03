@@ -34,7 +34,7 @@ export default function AdminLayout({
           <div className="sidebar">
             <AppSidebar />
           </div>
-          <div className="content"></div>
+          <div className="content">{children}</div>
         </div>
       </div>
     </div>

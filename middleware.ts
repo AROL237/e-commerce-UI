@@ -7,16 +7,7 @@ export async function middleware(request: ExpressRequest) {
 
   if (url.startsWith("/admin")) {
     return NextResponse.redirect(new URL("/auth", request.url));
-  } else {
-    try {
-      const user: User | null = JSON.parse(
-        localStorage.getItem("app-user") ?? ""
-      );
-
-      request.user = user;
-      return NextResponse.next();
-    } catch (error) {}
-  }
+  } else return NextResponse.next();
 }
 export const config = {
   matcher: ["/admin/:path*"],
