@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ShoppingBasket } from "lucide-react";
 import ShoppingListToolTipComponent from "@/components/home/ShoppingListToolTip.component";
+import ProductDetailComponent from "@/components/home/productSection/ProductDetail.component";
 
 export default function Home() {
   const router = useRouter();
@@ -24,7 +25,6 @@ export default function Home() {
   useEffect(() => {
     let isMounted = true;
 
-   
     return () => {
       isMounted = false;
     };
@@ -38,6 +38,7 @@ export default function Home() {
       <main id="/" className="  w-full ">
         <div id="product-section" className=" w-full ">
           <ProductSection />
+          <ProductDetailComponent />
         </div>
         <ShoppingListComponent />
         {/* floating baskent tool icon */}

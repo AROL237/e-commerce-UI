@@ -15,6 +15,7 @@ interface State {
   products: Products | null;
   orders: Orders | null;
   showShoppingList: boolean;
+  productDetails: { status: boolean; product: ProductEntity | null };
   setProducts: (payload: any) => void;
   setOrders: (payload: Array<OrderEntity>) => void;
   addItem: (payload: any) => void;
@@ -26,6 +27,10 @@ interface State {
   totalAmountToPay: () => number;
   removeItemFromCard: (payload: ProductEntity) => void;
   removeLoginUser: () => void;
+  setProductDetail: (payload: {
+    status: boolean;
+    product: ProductEntity | null;
+  }) => void;
 }
 
 export const useGlobalStore = create<State>()(
@@ -41,6 +46,18 @@ export const useGlobalStore = create<State>()(
       ],
       products: null,
       showShoppingList: false,
+      productDetails: { status: false, product: null },
+      setProductDetail(payload: {
+        status: boolean;
+        product: ProductEntity | null;
+      }) {
+        set((state) => {
+          return {
+            ...state,
+            productDetails: payload,
+          };
+        });
+      },
       removeLoginUser() {
         set((state) => {
           return {

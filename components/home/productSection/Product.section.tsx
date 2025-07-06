@@ -19,6 +19,7 @@ import Image from "next/image";
 import { AxiosError, HttpStatusCode } from "axios";
 import { useGlobalStore } from "@/store/Global.store";
 import { formatedPrice } from "@/types/utitlity,function";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 type UserProps = {
   user: Partial<User | null>;
 };
@@ -27,6 +28,8 @@ export default function ProductSection() {
   // const [products, setProductList] = useState<Partial<Products>>({});
   const addItem = useGlobalStore((state) => state.addItem);
   const products = useGlobalStore((state) => state.products);
+  const productDetails = useGlobalStore((state) => state.productDetails);
+  const setProductDetail = useGlobalStore((state) => state.setProductDetail);
   const setProducts = useGlobalStore((state) => state.setProducts);
   const user = useGlobalStore((state) => state.user);
   const [err, setErrorMessage] = useState<{ message: string; status: boolean }>(
@@ -83,6 +86,18 @@ export default function ProductSection() {
     addItem(item);
   };
 
+  const more = (
+    event: React.MouseEvent<HTMLDivElement | HTMLButtonElement>,
+    product: ProductEntity
+  ) => {
+    event.preventDefault();
+    setProductDetail({
+      status: true,
+      product,
+    });
+    console.log(productDetails);
+  };
+
   useEffect(() => {
     queryProduct();
   }, [pageRequest.page]);
@@ -108,6 +123,7 @@ export default function ProductSection() {
               <Card
                 key={index}
                 className=" max-w-[370px] sm:max-w-[310px] min-h-[500px]  w-full gap-2 "
+                onClick={(event) => more(event, product)}
               >
                 <CardHeader className="">
                   <div className="w-full h-full">
@@ -138,7 +154,11 @@ export default function ProductSection() {
                 </CardContent>
                 <CardFooter className="flex flex-row-reverse">
                   <CardAction className="space-x-3">
-                    <Button variant={"outline"} className="capitalize">
+                    <Button
+                      variant={"outline"}
+                      onClick={(event) => more(event, product)}
+                      className="capitalize"
+                    >
                       more
                     </Button>
                     <Button
