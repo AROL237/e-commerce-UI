@@ -58,6 +58,7 @@ export type Products = Filter & {
 
 export type Orders = Filter & {
   list: Array<OrderEntity>;
+  payPrice: number;
 };
 
 export interface AppStore {

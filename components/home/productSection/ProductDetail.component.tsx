@@ -55,7 +55,7 @@ export default function ProductDetailComponent() {
                 <Button className="" variant={"default"}>
                   add to card
                 </Button>
-                <DialogClose>
+                <DialogClose asChild>
                   <Button className="font-bold" variant={"outline"}>
                     close
                   </Button>

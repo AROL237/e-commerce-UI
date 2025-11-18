@@ -1,3 +1,4 @@
+import AdminNavBarComponent from "@/components/admin/adminNavBar.component";
 import { AppSidebar } from "@/components/admin/sideBar.component";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -20,21 +21,15 @@ export default function AdminLayout({
 }) {
   return (
     <div className="min-h-screen min-w-screen">
-      <div className="flex flex-row w-full ">
-        <div className="flex flex-row justify-between bg-slate-50 shadow-sm content-center items-center px-10 py-4">
-          <div className="uppercase font-bold text-nowrap">EASY-MALL</div>
-          <div className="flex items-center ">
-            <Avatar className="size-10 border bg-cover items-center justify-center ">
-              <AvatarImage src={""} />
-              <AvatarFallback className="font-semibold">SN</AvatarFallback>
-            </Avatar>
-          </div>
+      <div className="flex flex-1/2 gap-1">
+        <div className="sidebar col-span-1">
+          <AppSidebar />
         </div>
-        <div className="flex flex-row gap-1">
-          <div className="sidebar">
-            <AppSidebar />
+        <div className="content border col-span-1 w-full">
+          <div className=" Navbar w-full">
+            <AdminNavBarComponent />
           </div>
-          <div className="content">{children}</div>
+          <div className="py-10 px-3 w-full min-h-[500px] ">{children}</div>
         </div>
       </div>
     </div>

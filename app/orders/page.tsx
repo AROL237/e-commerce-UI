@@ -59,23 +59,24 @@ export default function OrdersPage() {
           Authorization: `Bearer ${user?.access_token}`,
         },
       });
-      // console.log(res);
-      setOrders({ ...data, list: data.data });
+      console.log(data);
+      setOrders({ ...data, list: data });
     } catch (error: any | AxiosError) {
       const { status, response } = error;
       if (
         status == HttpStatusCode.BadGateway ||
         status === HttpStatusCode.Unauthorized
       ) {
-        localStorage.removeItem("e-commerce store");
-        router.push("/auth");
+        // localStorage.removeItem("e-commerce store");
+        // router.push("/auth");
       }
       console.log(error);
     }
   }
+
   const handleCardClick = (event: React.MouseEvent, order: OrderEntity) => {
     event.preventDefault();
-
+   
     setShowMore({ show: true, order: order });
   };
   const fetchProductById = async (
@@ -86,8 +87,9 @@ export default function OrdersPage() {
       const res = await API.get("/products/" + item.productId, {
         headers: { Authorization: "Bearer " + user?.access_token },
       });
+ 
 
-      list.push(res.data);
+      list.push(res.data.data);
     }
 
     return list;
@@ -97,6 +99,7 @@ export default function OrdersPage() {
     let productList: Array<ProductEntity>;
     if (showMore.order?.orderItems) {
       productList = await fetchProductById(showMore.order.orderItems);
+      console.log(productList);
 
       setProductList(productList);
     } else return [];
@@ -117,12 +120,18 @@ export default function OrdersPage() {
 
   useEffect(() => {
     let isMounted = true;
-    if (isMounted && user !== null) getOrderList();
-    else router.push("/auth");
+    if (isMounted && user !== null) {
+      if (user.access_token) getOrderList();
+      else {
+        localStorage.removeItem("e-commerce store");
+        router.push("/auth");
+      }
+    } else router.push("/auth");
     return () => {
       isMounted = false;
     };
   }, []);
+  // console.log(orders);
 
   return (
     <div className=" gap-5 flex flex-col  py-10 sm:px-5 mx-auto w-full">
@@ -136,41 +145,42 @@ export default function OrdersPage() {
           </div>
         ) : (
           <div className="flex flex-row flex-wrap  py-5 gap-2 justify-items-center content-center justify-center   ">
-            {orders.list.map((order, index) => (
-              <Card
-                key={index}
-                onClick={(event) => handleCardClick(event, order)}
-                className="w-full sm:max-w-full   md:max-w-[600px] hover:cursor-pointer ease-in-out duration-75 hover:shadow-sm hover:shadow-amber-200 hover:scale-105   "
-              >
-                <CardHeader className="grid grid-cols-4 ">
-                  <CardTitle className="col-span-3 ">
-                    <div className="flex flex-nowrap gap-4">
-                      <Label className="text-muted-foreground">ID:</Label>
-                      <h1 className="font-semibold text-xl">{order.id}</h1>
-                    </div>
-                  </CardTitle>
-                  <div className="col-span-1 justify-start text-xs sm:text-sm ">
-                    <p
-                      className={` ${
-                        order.status ? "text-green-600" : "text-red-500"
-                      }`}
-                    >
-                      {order.status ? "completed" : "in progress"}
-                    </p>
-                  </div>
-                </CardHeader>
-                <CardContent className="">
-                  <div className="">
-                    <div className="flex gap-4 ">
-                      {/* <Label>price</Label> */}
-                      <p className="font-semibold">
-                        {formatedPrice(order.total)}
+            {orders.list &&
+              orders.list.map((order, index) => (
+                <Card
+                  key={index}
+                  onClick={(event) => handleCardClick(event, order)}
+                  className="w-full sm:max-w-full   md:max-w-[600px] hover:cursor-pointer ease-in-out duration-75 hover:shadow-sm hover:shadow-amber-200 hover:scale-105   "
+                >
+                  <CardHeader className="grid grid-cols-4 ">
+                    <CardTitle className="col-span-3 ">
+                      <div className="flex flex-nowrap gap-4">
+                        <Label className="text-muted-foreground">ID:</Label>
+                        <h1 className="font-semibold text-xl">{order.id}</h1>
+                      </div>
+                    </CardTitle>
+                    <div className="col-span-1 justify-start text-xs sm:text-sm ">
+                      <p
+                        className={` ${
+                          order.status ? "text-green-600" : "text-red-500"
+                        }`}
+                      >
+                        {order.status ? "completed" : "in progress"}
                       </p>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                  </CardHeader>
+                  <CardContent className="">
+                    <div className="">
+                      <div className="flex gap-4 ">
+                        {/* <Label>price</Label> */}
+                        <p className="font-semibold">
+                          {formatedPrice(order.total)}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
           </div>
         )}
       </div>

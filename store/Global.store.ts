@@ -6,7 +6,7 @@ import {
   User,
 } from "@/types/MyType.type";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 interface State {
   shoppingList: Array<ProductEntity>;

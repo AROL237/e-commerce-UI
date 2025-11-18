@@ -1,4 +1,4 @@
-import { Calendar, Home, Inbox, Search, Settings, User } from "lucide-react";
+import { Home, Search, Settings, ShoppingCart, User } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -22,13 +22,13 @@ const items = [
   },
   {
     title: "user",
-    url: "#",
+    url: "/admin/user",
     icon: User,
   },
   {
-    title: "Calendar",
-    url: "#",
-    icon: Calendar,
+    title: "products",
+    url: "/admin/products",
+    icon: ShoppingCart,
   },
   {
     title: "Search",
@@ -45,7 +45,7 @@ const items = [
 export function AppSidebar() {
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar className="">
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>EASY-MALL</SidebarGroupLabel>

@@ -95,12 +95,13 @@ export default function ProductSection() {
       status: true,
       product,
     });
-    console.log(productDetails);
   };
 
   useEffect(() => {
     queryProduct();
   }, [pageRequest.page]);
+
+  // queryProduct();
 
   return (
     <div className=" py-10 w-full flex flex-col  shadow-sm gap-6 justify-items-centers self-center justify-center ">
@@ -123,7 +124,7 @@ export default function ProductSection() {
               <Card
                 key={index}
                 className=" max-w-[370px] sm:max-w-[310px] min-h-[500px]  w-full gap-2 "
-                onClick={(event) => more(event, product)}
+                // onClick={(event) => more(event, product)}
               >
                 <CardHeader className="">
                   <div className="w-full h-full">
@@ -162,7 +163,7 @@ export default function ProductSection() {
                       more
                     </Button>
                     <Button
-                      className="capitalize"
+                      className="capitalize "
                       onClick={(event) => addToCard(event, product)}
                     >
                       add to card
